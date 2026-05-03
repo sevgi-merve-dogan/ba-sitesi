@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ─── Pastel Pembe + Lacivert Tema ─────────────────────────────────────── */
+:root {
+  --bg-primary:   #0d0f1a;
+  --bg-sidebar:   #0f1120;
+  --bg-card:      #161929;
+  --bg-elevated:  #1c203a;
+  --pink:         #f472b6;
+  --pink-soft:    #fda4cf;
+  --pink-dim:     rgba(244,114,182,0.15);
+  --purple:       #a78bfa;
+  --purple-soft:  #c4b5fd;
+  --purple-dim:   rgba(167,139,250,0.15);
+  --food:         #fb923c;
+  --food-dim:     rgba(251,146,60,0.15);
+  --book:         #818cf8;
+  --book-dim:     rgba(129,140,248,0.15);
+  --green:        #34d399;
+  --green-dim:    rgba(52,211,153,0.12);
+  --text:         #f0f1ff;
+  --text-muted:   #8b92b5;
+  --text-dim:     #4a5080;
+  --border:       #252840;
+  --border-soft:  #1e2235;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ─── Sidebar nav items ──────────────────────────────────────────────── */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.nav-item:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+}
+.nav-item.active {
+  color: var(--text);
+  background: var(--purple-dim);
+  border: 1px solid rgba(167,139,250,0.2);
+}
+.nav-item.active-food {
+  color: var(--food);
+  background: var(--food-dim);
+  border: 1px solid rgba(251,146,60,0.2);
+}
+.nav-item.active-book {
+  color: var(--book);
+  background: var(--book-dim);
+  border: 1px solid rgba(129,140,248,0.2);
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+/* ─── Inputs ─────────────────────────────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  font-size: 0.875rem;
+}
+input::placeholder, textarea::placeholder { color: var(--text-dim); }
+input:focus, textarea:focus, select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(167,139,250,0.1);
+}
+
+/* ─── Gradient utilities ─────────────────────────────────────────────── */
+.gradient-pink-purple {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+}
+.gradient-food {
+  background: linear-gradient(135deg, #fb923c 0%, #f472b6 100%);
+}
+.gradient-book {
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+}
+
+/* ─── Glow effects ───────────────────────────────────────────────────── */
+.glow-pink   { box-shadow: 0 0 20px rgba(244,114,182,0.25); }
+.glow-purple { box-shadow: 0 0 20px rgba(167,139,250,0.25); }
+
+/* ─── Activity icon colors ───────────────────────────────────────────── */
+.act-wallet    { background: var(--purple-dim); color: var(--purple); }
+.act-demo      { background: var(--pink-dim);   color: var(--pink); }
+.act-verify    { background: var(--green-dim);  color: var(--green); }
+.act-donate    { background: var(--food-dim);   color: var(--food); }
+.act-request   { background: var(--book-dim);   color: var(--book); }
+.act-spend     { background: rgba(52,211,153,0.12); color: var(--green); }
+.act-trustline { background: var(--purple-dim); color: var(--purple-soft); }
+
